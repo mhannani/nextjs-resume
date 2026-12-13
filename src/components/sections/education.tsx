@@ -19,10 +19,10 @@ export function Education({ education, locale }: EducationProps) {
       </h2>
       <div className="space-y-3">
         {education.map((edu, index) => (
-          <div key={index}>
+          <div key={index} className="resume-entry">
             <h3 style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--resume-text)' }}>{edu.Diploma}</h3>
             <p style={{ fontSize: '1.2rem', color: 'var(--resume-text)' }}>{edu.School}</p>
-            <p style={{ fontSize: '1.12rem', color: 'var(--resume-muted)' }}>
+            <p style={{ fontSize: '1.2rem', color: 'var(--resume-muted)' }}>
               {edu.Date} • {edu.Place}
             </p>
           </div>

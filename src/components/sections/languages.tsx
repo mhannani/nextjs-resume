@@ -17,13 +17,9 @@ export function Languages({ languages, locale }: LanguagesProps) {
       <h2 style={{ fontSize: '1.5rem', borderBottom: '2px solid var(--resume-text)', paddingBottom: '0.1rem', lineHeight: '1.8rem', color: 'var(--resume-text)', marginBottom: '0.5rem' }}>
         {t.sections.languages}
       </h2>
-      <div className="flex gap-6" style={{ fontSize: '1.12rem', color: 'var(--resume-text)' }}>
-        {languages.map((language, index) => (
-          <div key={index}>
-            <span className="font-semibold">{language.Name}:</span> {language.Level}
-          </div>
-        ))}
-      </div>
+      <p style={{ fontSize: '1.2rem', color: 'var(--resume-text)' }}>
+        {languages.map((language) => `${language.Name}: ${language.Level}`).join(' · ')}
+      </p>
     </section>
   )
 }

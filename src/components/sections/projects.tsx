@@ -20,8 +20,8 @@ export function Projects({ projects, locale }: ProjectsProps) {
       </h2>
       <div className="space-y-3">
         {projects.map((project, index) => (
-          <div key={index} className="mb-3">
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--resume-text)' }}>
+          <div key={index} className="mb-3 resume-entry">
+            <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--resume-text)' }}>
               {project.ProjectTitle}
               {project.AppUrl && (
                 <a
@@ -34,25 +34,14 @@ export function Projects({ projects, locale }: ProjectsProps) {
                 </a>
               )}
             </h3>
-            <p style={{ fontSize: '1.12rem', color: 'var(--resume-text)' }} className="mb-1">
+            <p style={{ fontSize: '1.2rem', color: 'var(--resume-text)' }} className="mb-1">
               {project.Description}
             </p>
-            <div className="flex flex-wrap gap-2">
-              {project.Badges.map((badge, badgeIndex) => (
-                <span
-                  key={badgeIndex}
-                  className="inline-block rounded-full px-2 py-1"
-                  style={{
-                    fontSize: '0.9rem',
-                    fontWeight: 400,
-                    backgroundColor: 'var(--resume-badge-bg)',
-                    color: 'var(--resume-text)',
-                  }}
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
+            {project.Badges.length > 0 && (
+              <p style={{ fontSize: '1.15rem', color: 'var(--resume-muted)' }}>
+                <span style={{ fontWeight: 700 }}>{locale === 'de' ? 'Technologien' : 'Stack'}:</span> {project.Badges.join(', ')}
+              </p>
+            )}
           </div>
         ))}
       </div>

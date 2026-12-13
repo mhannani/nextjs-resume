@@ -20,18 +20,18 @@ export function Experience({ experience, locale }: ExperienceProps) {
       <div className="space-y-3">
         {experience.map((exp, expIndex) =>
           exp.Positions.map((position, posIndex) => (
-            <div key={`${expIndex}-${posIndex}`} className="mb-4">
+            <div key={`${expIndex}-${posIndex}`} className="mb-4 resume-entry">
               <div className="flex justify-between items-center mb-1" style={{ height: '2rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.4rem', fontWeight: 600, color: 'var(--resume-text)' }}>{position.Title}</h3>
+                  <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--resume-text)' }}>{position.Title}</h3>
                 </div>
                 <div className="text-right whitespace-nowrap ml-4">
-                  <p style={{ fontSize: '1.12rem', fontWeight: 700, color: 'var(--resume-text)' }}>{position.Date}, {position.location}</p>
+                  <p style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--resume-text)' }}>{position.Date} | {position.location}</p>
                 </div>
               </div>
 
               <div className="mb-1">
-                <p style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--resume-text)' }}>{position.company}</p>
+                <p style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--resume-text)' }}>{position.company}</p>
                 {position.company_details && (
                   <p style={{ fontSize: '1.2rem', fontWeight: 'normal', color: 'var(--resume-muted)' }}>
                     {position.company_details}
@@ -39,31 +39,18 @@ export function Experience({ experience, locale }: ExperienceProps) {
                 )}
               </div>
 
-              <ul className="list-none space-y-1 mb-3" style={{ color: 'var(--resume-text)' }}>
+              <ul className="list-disc pl-5 space-y-1 mb-2" style={{ color: 'var(--resume-text)' }}>
                 {position.Details.map((detail, detailIndex) => (
-                  <li key={detailIndex} className="before:content-['●'] before:mr-2">
+                  <li key={detailIndex}>
                     {detail}
                   </li>
                 ))}
               </ul>
 
               {position.Badges.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-3 mb-2">
-                  {position.Badges.map((badge, badgeIndex) => (
-                    <span
-                      key={badgeIndex}
-                      className="inline-block rounded-full px-2 py-1"
-                      style={{
-                        fontSize: '0.9rem',
-                        fontWeight: 400,
-                        backgroundColor: 'var(--resume-badge-bg)',
-                        color: 'var(--resume-text)',
-                      }}
-                    >
-                      {badge}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-1 mb-2" style={{ fontSize: '1.15rem', color: 'var(--resume-muted)' }}>
+                  <span style={{ fontWeight: 700 }}>{locale === 'de' ? 'Technologien' : 'Stack'}:</span> {position.Badges.join(', ')}
+                </p>
               )}
             </div>
           ))
